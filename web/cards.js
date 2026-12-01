@@ -494,6 +494,9 @@ export function electricityCard() {
 export function settleCard() {
   if (S.data.period.status === 'closed') return '';
   const lines = S.data.settle;
+  // each sentence on its own line, so each is put into Kurdish on its own
+  const under = l => [l.note, ...(l.more || [])].filter(Boolean)
+    .map(n => `<br><span class="quiet">${esc(n)}</span>`).join('');
   if (!lines.length) {
     return card(`<h2>${th('settle_up.title')}</h2>
       <p class="sub">${th('settle_up.nothing', ...monthWords(S.data.month))}</p>`);
@@ -506,12 +509,12 @@ export function settleCard() {
              <th style="width:150px">${th('common.amount')}</th><th>${th('common.from')}</th><th></th>`,
       lines.map(l => l.done ? `<tr>
         <td>${esc(l.what)}</td>
-        <td>${esc(l.who)}${l.note ? `<br><span class="quiet">${esc(l.note)}</span>` : ''}</td>
+        <td>${esc(l.who)}${under(l)}</td>
         <td class="num">${money(0)}</td>
         <td colspan="3" class="quiet">${esc(l.done)}</td>
       </tr>` : `<tr data-line="${esc(l.action + '|' + l.who)}">
         <td>${esc(l.what)}</td>
-        <td>${esc(l.who)}${l.note ? `<br><span class="quiet">${esc(l.note)}</span>` : ''}</td>
+        <td>${esc(l.who)}${under(l)}</td>
         <td class="num">${money(l.amount)}</td>
         <td><input ${MONEY} data-s="amount" value="${esc(commas(l.amount))}"></td>
         <td><select data-s="pot" style="width:auto">${potOptions()}</select></td>

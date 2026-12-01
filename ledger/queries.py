@@ -13,7 +13,7 @@ from datetime import datetime, timezone
 import json
 from fractions import Fraction
 
-from . import db, kinds
+from . import db, kinds, money
 from .dates import (days_in, month_of, month_range, prev_month, today, tonight)
 from .money import mround, mround_fraction, pct, split_shares
 from .words import t
@@ -594,6 +594,36 @@ def supplier_statement(con, month):
                     # shelf at the count: anything later was not there to count
                     "owed_at_count": supplier_owed(con, a["id"], month, cd) if cd else closing})
     return out
+
+
+def supplier_split(con, row, month):
+    """What of a supplier's due (a row of supplier_statement) is for this
+    month's goods and what is from earlier months, the way the lounge thinks
+    of it: their goods used up since last month's count, less what was paid
+    for them, and what was still unpaid at last month's count.
+
+    A payment made for this month goes to this month's goods first, and so
+    does their stock still on the shelf at last month's count that had been
+    paid for already; anything over comes off the earlier months. Rounded the
+    way the due is, so the two parts add up to it exactly. None when there is
+    nothing to split: no count last month, or nothing of theirs used."""
+    note = money.NOTE
+    cd, before_cd = row["count_date"], count_for(con, prev_month(month))
+    if not cd or not before_cd or before_cd >= cd:
+        return None
+    owed, stock = row["owed_at_count"], row["on_shelves"]
+    due = max(owed - stock, 0) // note * note
+    before = (supplier_owed(con, row["id"], prev_month(month), before_cd)
+              - on_shelves(con, row["id"], before_cd))
+    paid = row["paid"]
+    used = (owed - stock - before + paid + note // 2) // note * note
+    if not due or used <= 0:
+        return None
+    covers = paid + max(-before, 0)
+    applied = min(covers, used)
+    earlier = min(max(max(before, 0) - (covers - applied), 0) // note * note, due)
+    this = due - earlier
+    return {"used": this + applied, "paid": applied, "this": this, "earlier": earlier}
 
 
 def supplier_lines(con, supplier_id, month):

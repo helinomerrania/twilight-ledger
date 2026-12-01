@@ -1275,6 +1275,8 @@
 "settle.paid": "paid",
 "settle.salary": "Salary",
 "settle.supplier": "Supplier",
+"settle.used": "{0} of their goods used this month",
+"settle.used_paid": "{0} of their goods used this month − {1} paid = {2}",
 "settle_up.everything": "Everything unpaid up to the end of {0}. A salary, rent or electricity paid from here counts for {1} {2} whatever today's date is — that is what stops a November payment counting against November.",
 "settle_up.nothing": "Nothing is waiting to be paid up to the end of {0} {1}.",
 "settle_up.paid": "Paid {0} {1}, counted for {2} {3}.",

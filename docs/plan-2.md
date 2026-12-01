@@ -438,6 +438,15 @@ as before. Mohammed pastes it back.
 - The crawls show no screen with a market word left.
 - One version ships with all of it.
 
+## Fixed along the way
+
+- ✅ What Settle up asks for a supplier, said the way the lounge thinks of
+  it (2026.11.11.70, asked for by Mohammed on 1 Dec): their goods used up
+  this month, less what was paid for them, and what is still unpaid from
+  earlier months, each on its own line. The amount itself was already
+  right. The two new sentences stay in English until their Kurdish comes
+  back from Gemini.
+
 ## Suggestions, only if wanted
 
 - The app starts with Windows.

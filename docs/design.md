@@ -367,6 +367,14 @@ October, and whatever Settle up pays is counted for the month on screen. When
 nothing is due the line says so, so a month whose goods are all paid for can
 be seen to be.
 
+When last month was counted too, the line says what is due the way the lounge
+thinks of it: their goods used up this month, less what was paid for them, and
+what is still unpaid from earlier months ("3,000,000 of their goods used this
+month − 1,000,000 paid = 2,000,000"). A payment made for the month goes to that
+month's goods first, and so does their stock on the shelf at last month's
+count that had been paid for already; anything over comes off the earlier
+months. The two parts always add up to what is due.
+
 ## Every word in one file
 
 Every sentence the app says — on a screen, in a message or a question, on a
