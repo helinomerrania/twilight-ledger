@@ -446,6 +446,10 @@ as before. Mohammed pastes it back.
   earlier months, each on its own line. The amount itself was already
   right. Its two new sentences got their Kurdish from Mohammed's Gemini
   prompt, merged as given (2026.11.11.71).
+- ✅ A Status page, Books → Status (2026.11.11.72, asked for by Mohammed on
+  2 Dec): what each member of staff and each partner owes or is owed
+  today, and the goods from each supplier by month, with the totals. Its
+  new sentences stay in English until their Kurdish comes back from Gemini.
 
 ## Suggestions, only if wanted
 

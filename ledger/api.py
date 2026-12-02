@@ -115,6 +115,7 @@ def state(con, *, month=None, on=None, count_date=None):
         "partners": queries.partners(con, month),
         "suppliers": queries.supplier_statement(con, month),
         "owed": queries.owed_to_suppliers(con),
+        "status": queries.status(con, now),      # today, whatever month is on screen
         "settle": settle(con, month),
         "flow": queries.money_flow(con, month),
         "sales_by_day": queries.sales_by_day(con, month),

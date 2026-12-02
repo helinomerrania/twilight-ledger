@@ -375,6 +375,23 @@ month's goods first, and so does their stock on the shelf at last month's
 count that had been paid for already; anything over comes off the earlier
 months. The two parts always add up to what is due.
 
+## The Status page
+
+Books → Status says where everyone stands today, whatever month is on
+screen. Asked for by Mohammed on 2 Dec 2026.
+
+- **Staff:** each person's salaries up to the end of last month, less all
+  they have been given, this month's advances too: what they owe, or what
+  is owed to them. This month's salary counts once the month is over (the
+  books charge it on the first, but it has not been earned yet); for
+  someone who has left, the days they worked count already.
+- **Partners:** each partner's balance, which holds the profit shares of
+  the months closed so far, less what they took, plus what they put in.
+  The page names the last month closed, so a share still to come is not a
+  surprise.
+- **Goods from suppliers:** the receipts from each supplier added up by the
+  month they arrived, with each month's total and the total of every month.
+
 ## Every word in one file
 
 Every sentence the app says — on a screen, in a message or a question, on a

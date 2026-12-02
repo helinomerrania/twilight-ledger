@@ -444,6 +444,54 @@ def payroll(con, month):
     return out
 
 
+def status(con, month):
+    """Where everyone stands today, for the Status page; `month` is today's.
+
+      staff      each person's salaries up to the end of last month, less all
+                 they have been given, this month's advances too: what they
+                 owe, or what is owed to them. This month's salary counts once
+                 the month is over; for someone who has left, the days they
+                 worked count already.
+      partners   each partner's balance: the profit shares of the months
+                 closed, less what they took, plus what they put in.
+      shares_to  the last month closed, the last whose shares are counted.
+      receipts   the goods that came in from each supplier, by the month they
+                 arrived, with the totals for each month and for every month.
+    """
+    staff = []
+    for a in balances(con, "staff"):
+        salary = _on_account(con, a["id"], month, ("salary_charge",), sign=-1)
+        given = _on_account(con, a["id"], month,
+                            ("staff_advance", "staff_repayment", "salary_payment"))
+        stands = a["balance"] - (salary if a["active"] else 0)
+        if a["active"] or stands or given:
+            staff.append({"name": a["name"], "salary": salary, "given": given,
+                          "owes": max(-stands, 0), "owed": max(stands, 0)})
+    partners = [{"name": a["name"],
+                 "share": float(json.loads(a["meta"] or "{}").get("share") or 0),
+                 "owes": max(-a["balance"], 0), "owed": max(a["balance"], 0)}
+                for a in balances(con, "partner") if a["code"].startswith("prt:")]
+    partners = [p for p in partners if p["share"] or p["owes"] or p["owed"]]
+    rows = db.all_(con,
+        "SELECT r.supplier_id AS id, a.name, substr(r.received_on, 1, 7) AS month, "
+        "SUM(r.amount) AS amount FROM receipt r JOIN account a ON a.id = r.supplier_id "
+        "WHERE r.voided_at IS NULL GROUP BY r.supplier_id, month")
+    names, by = {}, {}
+    for r in rows:
+        names[r["id"]] = r["name"]
+        by[r["id"]] = by.get(r["id"], 0) + r["amount"]
+    sups = sorted(by, key=lambda i: (-by[i], names[i]))   # the biggest first
+    cell = {(r["month"], r["id"]): r["amount"] for r in rows}
+    months = [{"month": m, "by": [cell.get((m, i), 0) for i in sups],
+               "total": sum(cell.get((m, i), 0) for i in sups)}
+              for m in sorted({r["month"] for r in rows}, reverse=True)]
+    return {"staff": staff, "partners": partners,
+            "shares_to": db.scalar(con, "SELECT MAX(month) FROM period "
+                                        "WHERE status = 'closed'") or None,
+            "receipts": {"suppliers": [names[i] for i in sups], "months": months,
+                         "by": [by[i] for i in sups], "total": sum(by.values())}}
+
+
 def _on_account(con, account_id, month, entry_kinds, sign=1):
     marks = ",".join("?" for _ in entry_kinds)
     return sign * db.scalar(con,

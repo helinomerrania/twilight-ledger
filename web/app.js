@@ -52,6 +52,7 @@ const PAGES = {
   ],
   books: [
     ['entries', 'page.entries', [C.newEntryCard, C.entryList]],
+    ['status', 'page.status', [C.statusStaff, C.statusPartners, C.statusSuppliers]],
     ['cash', 'page.cash_counts', [C.whereMoneyIs, C.cashCountsCard]],
     ['changes', 'page.changes', [C.recentChanges]],
   ],

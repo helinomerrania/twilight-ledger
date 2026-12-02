@@ -1206,6 +1206,53 @@ export function recentChanges() {
       </tr>`).join(''))}`);
 }
 
+/* The Status page: where everyone stands today, whatever month is on screen. */
+const orBlank = v => (v ? money(v) : '');
+
+export function statusStaff() {
+  const st = S.data.status.staff;
+  if (!st.length) return '';
+  const sum = k => st.reduce((a, p) => a + p[k], 0);
+  return card(`<h2>${th('payroll.title')}</h2>
+    <p class="sub">${th('status.staff_sub')}</p>
+    ${table(`<th>${th('common.who')}</th><th class="num">${th('payroll.salary')}</th>
+             <th class="num">${th('status.given_month')}</th><th class="num">${th('status.they_owe')}</th>
+             <th class="num">${th('accounts.owed_to_them')}</th>`,
+      st.map(p => `<tr><td>${esc(p.name)}</td><td class="num">${orBlank(p.salary)}</td>
+        <td class="num">${orBlank(p.given)}</td><td class="num neg">${orBlank(p.owes)}</td>
+        <td class="num">${orBlank(p.owed)}</td></tr>`).join(''),
+      `<tr class="tot"><td>${th('common.total')}</td><td class="num">${money(sum('salary'))}</td>
+        <td class="num">${money(sum('given'))}</td><td class="num neg">${money(sum('owes'))}</td>
+        <td class="num">${money(sum('owed'))}</td></tr>`)}`);
+}
+
+export function statusPartners() {
+  const { partners, shares_to: to } = S.data.status;
+  if (!partners.length) return '';
+  return card(`<h2>${th('partners.title')}</h2>
+    <p class="sub">${to ? th('status.partners_sub', esc(monthName(to))) : th('status.partners_none_closed')}</p>
+    ${table(`<th>${th('partners.partner')}</th><th class="num">${th('partners.share')}</th>
+             <th class="num">${th('status.they_owe')}</th><th class="num">${th('accounts.owed_to_them')}</th>`,
+      partners.map(p => `<tr><td>${esc(p.name)}</td><td class="num">${(p.share * 100).toFixed(0)}%</td>
+        <td class="num neg">${orBlank(p.owes)}</td><td class="num">${orBlank(p.owed)}</td></tr>`).join(''))}`);
+}
+
+export function statusSuppliers() {
+  const r = S.data.status.receipts;
+  return card(`<h2>${th('status.receipts_title')}</h2>
+    <p class="sub">${th('status.receipts_sub')}</p>
+    ${r.months.length ? table(
+      `<th>${th('period.month')}</th>${r.suppliers.map(s => `<th class="num">${esc(s)}</th>`).join('')}
+       <th class="num">${th('common.total')}</th>`,
+      r.months.map(m => `<tr><td>${esc(monthName(m.month))}</td>
+        ${m.by.map(v => `<td class="num">${orBlank(v)}</td>`).join('')}
+        <td class="num"><strong>${money(m.total)}</strong></td></tr>`).join(''),
+      `<tr class="tot"><td>${th('status.all_months')}</td>
+        ${r.by.map(v => `<td class="num">${money(v)}</td>`).join('')}
+        <td class="num">${money(r.total)}</td></tr>`)
+      : empty(t('status.no_receipts'))}`);
+}
+
 export function whereMoneyIs() {
   const pots = S.data.pots.filter(p => p.active && (p.in_use || p.balance));
   const floats = S.data.people.float.length > 0;
