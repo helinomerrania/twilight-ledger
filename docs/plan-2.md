@@ -444,8 +444,8 @@ as before. Mohammed pastes it back.
   it (2026.11.11.70, asked for by Mohammed on 1 Dec): their goods used up
   this month, less what was paid for them, and what is still unpaid from
   earlier months, each on its own line. The amount itself was already
-  right. The two new sentences stay in English until their Kurdish comes
-  back from Gemini.
+  right. Its two new sentences got their Kurdish from Mohammed's Gemini
+  prompt, merged as given (2026.11.11.71).
 
 ## Suggestions, only if wanted
 
