@@ -449,7 +449,8 @@ as before. Mohammed pastes it back.
 - ✅ A Status page, Books → Status (2026.11.11.72, asked for by Mohammed on
   2 Dec): what each member of staff and each partner owes or is owed
   today, and the goods from each supplier by month, with the totals. Its
-  new sentences stay in English until their Kurdish comes back from Gemini.
+  new sentences got their Kurdish from Mohammed's Gemini prompt, merged as
+  given (2026.11.11.73).
 
 ## Suggestions, only if wanted
 
