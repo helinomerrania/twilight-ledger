@@ -454,8 +454,9 @@ as before. Mohammed pastes it back.
 - ✅ Stock that was paid for before the month no longer reads as paid this
   month on a supplier's Settle up line (2026.11.11.74, Mohammed on 2 Dec:
   ice cream from October's paid delivery, used in November, showed as
-  "12,000 paid"). It now says "paid for before this month". Two new
-  sentences, in English until their Kurdish comes back from Gemini.
+  "12,000 paid"). It now says "paid for before this month". Its two new
+  sentences got their Kurdish from Mohammed's Gemini prompt, merged as
+  given (2026.11.11.75).
 
 ## Suggestions, only if wanted
 
