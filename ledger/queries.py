@@ -650,11 +650,13 @@ def supplier_split(con, row, month):
     of it: their goods used up since last month's count, less what was paid
     for them, and what was still unpaid at last month's count.
 
-    A payment made for this month goes to this month's goods first, and so
-    does their stock still on the shelf at last month's count that had been
-    paid for already; anything over comes off the earlier months. Rounded the
-    way the due is, so the two parts add up to it exactly. None when there is
-    nothing to split: no count last month, or nothing of theirs used."""
+    A payment made for this month goes to this month's goods first (`paid`);
+    their stock still on the shelf at last month's count that had been paid
+    for already covers them too (`ahead`, paid for before this month, and so
+    said apart). A payment beyond this month's goods comes off the earlier
+    months. Rounded the way the due is, so the parts add up to it exactly.
+    None when there is nothing to split: no count last month, or nothing of
+    theirs used."""
     note = money.NOTE
     cd, before_cd = row["count_date"], count_for(con, prev_month(month))
     if not cd or not before_cd or before_cd >= cd:
@@ -667,11 +669,14 @@ def supplier_split(con, row, month):
     used = (owed - stock - before + paid + note // 2) // note * note
     if not due or used <= 0:
         return None
-    covers = paid + max(-before, 0)
-    applied = min(covers, used)
-    earlier = min(max(max(before, 0) - (covers - applied), 0) // note * note, due)
+    # paid this month, and their stock at last month's count that had been
+    # paid for already: each said apart, since only the first was paid now
+    paid_now = min(paid, used)
+    ahead = (min(max(-before, 0), used - paid_now) + note // 2) // note * note
+    earlier = min(max(max(before, 0) - (paid - paid_now), 0) // note * note, due)
     this = due - earlier
-    return {"used": this + applied, "paid": applied, "this": this, "earlier": earlier}
+    return {"used": this + paid_now + ahead, "paid": paid_now, "ahead": ahead,
+            "this": this, "earlier": earlier}
 
 
 def supplier_lines(con, supplier_id, month):

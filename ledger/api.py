@@ -189,10 +189,13 @@ def settle(con, month):
         if not due:
             line["done"] = t("settle.paid" if s["paid"] else "settle.nothing_used")
         elif split := queries.supplier_split(con, s, month):
-            # this month's goods less what was paid for them, then the rest
-            said = [t("settle.used_paid", f"{split['used']:,}", f"{split['paid']:,}",
-                      f"{split['this']:,}") if split["paid"]
-                    else t("settle.used", f"{split['used']:,}")]
+            # this month's goods less what was paid for them, then the rest:
+            # paid this month, and paid for before it, are said apart
+            used, paid, ahead, this = (f"{split[k]:,}" for k in ("used", "paid", "ahead", "this"))
+            said = [t("settle.used_both", used, paid, ahead, this) if split["paid"] and split["ahead"]
+                    else t("settle.used_before", used, ahead, this) if split["ahead"]
+                    else t("settle.used_paid", used, paid, this) if split["paid"]
+                    else t("settle.used", used)]
             if split["earlier"]:
                 said.append(t("settle.from_earlier", f"{split['earlier']:,}"))
             if later > 0:                # still says what came after the count

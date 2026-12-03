@@ -373,7 +373,10 @@ what is still unpaid from earlier months ("3,000,000 of their goods used this
 month − 1,000,000 paid = 2,000,000"). A payment made for the month goes to that
 month's goods first, and so does their stock on the shelf at last month's
 count that had been paid for already; anything over comes off the earlier
-months. The two parts always add up to what is due.
+months. The two parts always add up to what is due. That stock is said apart,
+as paid for before this month ("66,000 of their goods used this month −
+12,000 paid for before this month = 54,000"), so it never reads as a payment
+made now.
 
 ## The Status page
 

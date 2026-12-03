@@ -162,12 +162,23 @@ class ThisMonthAndEarlier(Books):
         self.november(450000, 0, 20)
         self.assertEqual(self.said(), (450000, ["450,000 of their goods used this month"]))
 
-    def test_stock_paid_for_ahead_counts_as_paid(self):
+    def test_stock_paid_for_before_this_month_is_said_so(self):
+        """Nothing was paid this month: the 300,000 left at October's count
+        was paid for in October, so it must not read as a payment now."""
         self.count(20)
         self.pay(600000, f"{OCT}-31")                    # the 300,000 still here paid too
         self.november(500000, 0, 0)                      # 800,000 used up
         self.assertEqual(self.said(), (500000, [
-            "800,000 of their goods used this month − 300,000 paid = 500,000"]))
+            ("800,000 of their goods used this month − 300,000 paid for before this month"
+             " = 500,000")]))
+
+    def test_paid_now_and_paid_for_before_are_said_apart(self):
+        self.count(20)
+        self.pay(600000, f"{OCT}-31")
+        self.november(500000, 100000, 0)
+        self.assertEqual(self.said(), (400000, [
+            ("800,000 of their goods used this month − 100,000 paid − 300,000 paid for before"
+             " this month = 400,000")]))
 
     def test_paid_beyond_this_month_s_goods_comes_off_the_earlier(self):
         self.count(0)                                    # October's 600,000 all used, unpaid
@@ -182,7 +193,7 @@ class ThisMonthAndEarlier(Books):
         self.november(737500, 243150, 7)
         split = queries.supplier_split(self.con, self.row(NOV), NOV)
         self.assertEqual(split["this"] + split["earlier"], self.line(NOV)["amount"])
-        self.assertEqual(split["used"] - split["paid"], split["this"])
+        self.assertEqual(split["used"] - split["paid"] - split["ahead"], split["this"])
 
     def test_without_last_month_s_count_it_is_said_as_before(self):
         self.november(0, 0, 20)                          # only November counted
