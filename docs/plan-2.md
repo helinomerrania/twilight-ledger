@@ -461,8 +461,9 @@ as before. Mohammed pastes it back.
   Setup → Staff names the month a change made now starts from
   (2026.11.11.76, Mohammed on 5 Dec: fourteen salary changes on 1, 2 and
   5 December read as twenty "Salary charged" lines, and those made with
-  November on screen changed November's salaries too). One new sentence,
-  in English until its Kurdish comes back from Gemini.
+  November on screen changed November's salaries too). Its new sentence
+  got its Kurdish from Mohammed's Gemini prompt, merged as given
+  (2026.11.11.77).
 
 ## Suggestions, only if wanted
 
