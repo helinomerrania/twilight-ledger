@@ -1004,6 +1004,7 @@
 "people.partners_note": "Shares decide how a closed month’s profit is split.",
 "people.pots": "Cash pots",
 "people.pots_note": "Where the business keeps its money. The first one is the main pot, used unless another is picked.",
+"people.salary_from": "A change made now changes {0} {1} and every month after it.",
 "people.staff": "Staff",
 "people.staff_note": "A salary change applies from the month on screen if it is open, never to a closed one.",
 "people.suppliers": "Suppliers",

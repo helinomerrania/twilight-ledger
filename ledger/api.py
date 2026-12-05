@@ -90,6 +90,7 @@ def state(con, *, month=None, on=None, count_date=None):
         "version": update.RUNNING,
         "month": month,
         "this_month": now,
+        "change_from": setup.applies_from(con, month),   # where a salary change made now starts
         "clock": accruals.clock_jump(con),
         "clock_off": clock.view(),
         "months": queries.months(con),

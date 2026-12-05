@@ -58,7 +58,8 @@ const PAGES = {
   ],
   setup: [
     ['people', 'page.people', [
-      () => C.editAccounts('staff', t('people.staff'), t('people.staff_note')),
+      () => C.editAccounts('staff', t('people.staff'),
+        `${t('people.staff_note')} ${t('people.salary_from', ...monthWords(S.data.change_from))}`),
       () => C.editAccounts('supplier', t('people.suppliers'), t('people.suppliers_note')),
       () => C.editAccounts('partner', t('people.partners'), t('people.partners_note'))]],
     ['cash', 'page.cash', [

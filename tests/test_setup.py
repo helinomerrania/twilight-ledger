@@ -3,7 +3,7 @@ import json
 import unittest
 from datetime import date, timedelta
 
-from ledger import accruals, api, db, post, queries
+from ledger import accruals, api, db, post, queries, setup
 from ledger.dates import month_of, today
 from tests.helpers import RENT, SALARIES, STAFF, fresh_books
 
@@ -49,6 +49,23 @@ class Salaries(unittest.TestCase):
         api.run(self.con, "set_salary", {"id": d["id"], "amount": STAFF["Dave"] + 100000,
                                          "view_month": NOW})
         self.assertEqual(queries.live_result(self.con, NOW)["salaries"], SALARIES + 100000)
+
+    def test_a_salary_lowered_shows_as_taken_back_in_the_entries(self):
+        """Mohammed, 5 Dec: every change to a salary added a "Salary charged"
+        line, and those that lowered it read like more salary charged."""
+        d = acct(self.con, "staff", "Dave")
+        api.run(self.con, "set_salary", {"id": d["id"], "amount": STAFF["Dave"] - 70000,
+                                         "view_month": NOW})
+        api.run(self.con, "set_salary", {"id": d["id"], "amount": STAFF["Dave"],
+                                         "view_month": NOW})
+        dave = [e["amount"] for e in queries.entries(self.con, month=NOW, kind="salary_charge")
+                if e["detail"] == "Dave"]
+        self.assertEqual(sorted(dave), [-70000, 70000, STAFF["Dave"]])
+        self.assertEqual(sum(dave), STAFF["Dave"])
+
+    def test_setup_says_which_month_a_salary_change_starts_from(self):
+        self.assertEqual(api.state(self.con, month=NOW)["change_from"], NOW)
+        self.assertEqual(setup.applies_from(self.con, "2099-01"), NOW)    # never a month to come
 
     def test_renaming_someone_does_not_charge_them_twice(self):
         d = acct(self.con, "staff", "Dave")

@@ -161,6 +161,13 @@ deleted until the month is reopened, and the charges the app works out itself
 (rent, salaries, electricity) are never edited by hand: change the salary, the
 rent or the meter reading and the charge follows.
 
+It follows by a new entry for the difference, in every open month the change
+reaches, never by editing the first charge: so each change to a salary adds a
+"Salary charged" line, and one that lowered it shows with a minus sign
+(Mohammed, 5 Dec 2026, after fourteen salary changes in four days read like
+twenty salaries). A change reaches the month on screen and every month after
+it, so Setup → Staff says which month that is.
+
 A correction stays with the person it was for. It is found by the account the
 entry was posted to, under the name that account has now, never by the name
 written on the entry: that name may since have been given to someone else.

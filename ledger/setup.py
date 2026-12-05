@@ -314,6 +314,13 @@ def _set_salary(con, body):
     return {"id": a["id"], "from": _save_salary(con, a["id"], amount, month)}
 
 
+def applies_from(con, month):
+    """The first month a salary or a monthly charge changed now applies to,
+    with `month` on screen; Setup says it, so no change lands on a month by
+    surprise."""
+    return _effective_month(con, {"view_month": month})
+
+
 def _effective_month(con, body):
     """The first month a change to a charge can apply to: the one on screen,
     or the next one that is still open."""

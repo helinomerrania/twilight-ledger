@@ -361,6 +361,10 @@ def salary_for(con, account_id, month):
 
 # A month's salary is thirty days' pay, whatever the month's length.
 MONTH_DAYS = 30
+# what a month owes, put in the books by themselves; a change to a salary or a
+# charge after the month began adds an entry that charges or takes back the
+# difference, and the entries say which
+CHARGES = ("salary_charge", "fixed_charge", "electricity_charge")
 
 
 def day_of_30(on):
@@ -901,6 +905,8 @@ def entries(con, *, on=None, month=None, limit=None, q=None, kind=None, ids=None
         legs = r["legs"]
         r["label"] = kinds.label(r["kind"])
         r["amount"] = sum(l["amount"] for l in legs if l["amount"] > 0)
+        if r["kind"] in CHARGES and sum(l["amount"] for l in legs if l["kind"] == "expense") < 0:
+            r["amount"] = -r["amount"]      # a charge taken back (a salary lowered) reads as one
         cash = [l for l in legs if l["kind"] in ("cash", "float")]
         r["cash"] = sum(l["amount"] for l in cash)      # + came in, - went out
         if r["kind"] == "transfer":
